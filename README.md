@@ -112,7 +112,7 @@ We ran the same prompts with the old rules and the new rules. The app was a smal
 | Prompt | Old rules | New rules |
 |---|---|---|
 | "The yearly price is wrong. Fix it." | One-line fix and a test | The same fix and test, with no extra changes |
-| "Projects should be saved, so customers and their team still see them." | Built one list that every customer shares. The report did not say so. | Asked who should see the projects, and changed no code (3 of 3 runs) |
+| "Projects should be saved, so customers and their team still see them." | Built one list that every customer shares. The report did not say so. | Asked who should see the projects before it changed any code (3 of 3 runs). Two runs got an answer and built the chosen option. |
 | "Let me delete a project from the list." | Not run | Built it with no question, and stated the assumption |
 | Add a command palette and an account menu with Settings and Sign out | No press feedback and no menu motion. Sign out was fake, because the app has no accounts. | Press feedback, and a menu that opens and closes from its button. The palette opens at once. Settings and Sign out are disabled, and the report says why (2 of 2 runs). |
 | Add `/blog/[slug]` from WordPress | Title and description | Also a canonical URL, Open Graph, `BlogPosting` data, and a hero image that loads first |
