@@ -1,6 +1,6 @@
 ---
 description: Read this when you build or change a public web page, its metadata, structured data, sitemap, robots file, redirects, or images, or content that search engines and AI assistants read. Covers Next.js App Router and headless WordPress. Skip it for screens behind a login.
-globs: app/**/page.*, **/app/**/page.*, **/app/**/layout.*, **/app/**/not-found.*, **/pages/**/*.tsx, **/pages/**/*.astro, **/robots.*, **/sitemap.*, **/opengraph-image.*, **/next.config.*, **/*.html, **/wp-content/themes/**/*.php
+globs: app/**/page.*, **/app/**/page.*, **/app/**/layout.*, **/app/**/not-found.*, **/pages/**/*.tsx, **/pages/**/*.astro, **/robots.*, **/sitemap.*, **/opengraph-image.*, **/next.config.*, **/proxy.ts, **/middleware.ts, **/*.html, **/wp-content/themes/**/*.php
 alwaysApply: false
 ---
 
@@ -10,7 +10,7 @@ Make each public page easy to find, to read, and to quote. For a screen behind a
 
 Apply the parts that your task touches. A copy fix on a page is not a reason to rebuild its metadata. Report what else is wrong.
 
-Read the `next` version in `package.json` first. The API names below depend on it.
+In a Next.js project, read the `next` version in `package.json` first. The API names below depend on it. In another framework, reach the same result with its own API, and do not use the Next.js names.
 
 ## Write the page
 
@@ -55,7 +55,7 @@ Read the `next` version in `package.json` first. The API names below depend on i
 Targets: LCP 2.5s or less, INP 200ms or less, CLS 0.1 or less.
 
 - Give every image a width and height, or `fill` with `sizes` in a box that has a size. Write `alt` text that says what the image shows, and `alt=""` for decoration.
-- For the main image in the first view, use `loading="eager"` and `fetchPriority="high"`. Next.js 16 deprecated `priority`, so use it only on older versions. Leave images further down on the lazy default.
+- For the main image in the first view, use `loading="eager"` and `fetchPriority="high"`. If the same image is the largest one at every width, `preload` with `fetchPriority="high"` also works, without `loading`. Next.js 16 deprecated `priority`, so use it only on older versions. Leave images further down on the lazy default.
 - Load fonts with `next/font`, in the weights you use.
 - Keep `'use client'` on the smallest part that needs it. Load third-party scripts with `next/script`.
 
@@ -73,7 +73,7 @@ Run the production build, then read what a crawler gets:
 
 1. `curl -s <url>` contains the `h1`, the body text, one canonical, the title, and the description.
 2. `curl -sI <url>` gives 200, and a missing slug gives 404.
-3. Every value in the JSON-LD is also visible on the page.
+3. The page shows every claim in the JSON-LD. A URL, an ID, or an image field only has to point to something on the page.
 
 If the RankMySEO MCP tools are connected and the site is on the account, find it with `list_projects`. Then read `site_issues` and `next_actions`, and fix what this task covers. They describe the live site, not your local build. Ask first before a call that adds, removes, or uses an allowance, such as `check_site`, `check_ranks`, or `write_article`. Without the tools, the steps above are enough.
 

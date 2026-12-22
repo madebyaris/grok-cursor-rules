@@ -34,7 +34,7 @@ Write so that a tired reader understands on the first read.
 
 ## Fit the text
 
-- UI copy is the shortest label that tells the next action. Do not add text that explains the screen.
+- UI copy is the shortest label that tells the next action. Do not add text that explains the screen. An error, empty, or disabled state still says what happened and what to do.
 - A commit message or a PR description is a summary that a reviewer reads in less than a minute.
 - If a rule makes a sentence worse, fix the sentence in a different way.
 

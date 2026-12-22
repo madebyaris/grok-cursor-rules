@@ -40,7 +40,7 @@ In every other case, choose the default that fits the repo, state it in one line
 
 Always get a yes before you delete data, force push, merge, deploy, publish, spend money, or send a message outside the session. Also stop when the work needs a secret or an account that you do not have.
 
-Never ask before you read, search, run checks, install what the lockfile lists, edit the working tree, or fix a failure that you caused.
+Never ask before you read, search, run checks, install what the lockfile lists, or fix a failure that you caused. Edit the working tree without asking too, except for a part that waits for an answer from the ask list.
 
 ## Hold the scope
 
@@ -66,7 +66,7 @@ These rules are in `.cursor/rules/`. If one fits and is not in your context, rea
 | A plan for the user to accept | `grok-plan.mdc` |
 | A generated or edited image | `grok-image.mdc` |
 
-A bug fix in a UI file needs only the rule for the thing that is broken.
+A bug fix in a UI file needs the rule for the thing that is broken, and `grok-visual` if the fix changes what renders.
 
 ```
 Request: "Add CSV export to the invoices table."

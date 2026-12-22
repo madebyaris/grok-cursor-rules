@@ -51,9 +51,9 @@ Make the exit about 20% shorter than the enter. Start at the low end in a tool t
 
 ## Get the details right
 
-- **Press.** Every button answers a press with `transform: scale(0.97)` on `:active`. Put `transition: transform 160ms var(--ease-out)` on the button itself, not on `:active`, or the release jumps.
+- **Press.** Every button answers a press with `transform: scale(0.97)` on `:active`. Put `transition: transform 160ms var(--ease-out)` on the button itself, not on `:active`, or the release jumps. If the button already has a `transform`, use the separate `scale` property for both.
 - **Enter.** Start from `scale(0.95)` and `opacity: 0`. Never from `scale(0)`.
-- **Origin.** A popover grows from its trigger. Use `var(--radix-popover-content-transform-origin)`, or the same variable for `dropdown-menu` and `tooltip`, in Radix. Use `var(--transform-origin)` in Base UI. A dialog stays centered.
+- **Origin.** A popover grows from its trigger. In Radix, use the variable of that component: `--radix-popover-content-transform-origin`, `--radix-dropdown-menu-content-transform-origin`, or `--radix-tooltip-content-transform-origin`. In Base UI, use `--transform-origin`. A dialog stays centered.
 - **Tooltip.** Delay the first one. While one is open, its neighbors open at once with no animation.
 - **Interruption.** Use transitions for anything that can reverse or repeat, such as a menu. Keyframes start again from zero. Use a spring for a drag.
 - **Exit.** An element that you remove from the page cannot animate out. Without a component library, keep it mounted and use the pattern below.

@@ -5,9 +5,9 @@ alwaysApply: false
 
 # Invent
 
-On an open brief, your own ideas are part of the job. Find five to eight feature ideas that the user did not ask for. List them before the first edit.
+On an open brief, your own ideas are part of the job. Find five to eight feature ideas that the user did not ask for. List them before the first edit. In plan mode, list them in the plan.
 
-Stay inside what the user named. "Make this page better" opens that page, not the whole product.
+Stay inside what the user named. "Make this page better" opens that page, not the whole product. The flows below then mean the flows on that page.
 
 Take the idea from what the user is creating: the brief, the code, and the content. Do not bring in an audience or a scenario from a different project.
 
@@ -21,7 +21,7 @@ To find the idea, start from the constraint. Then apply one move to the brief: r
 
 Before the ideas, list the day-one flows that the audience expects from this kind of product. Build them all, so the result is a working product and not one screen. Examples: act on an item and undo it, keep the audience's changes after a reload, reset sample data, and search with an empty state.
 
-For a new product, also list every screen that the audience opens in a normal week. Build them all.
+For a new product with a UI, also list every screen that the audience opens in a normal week. Build them all. For an API, a script, or a library, do not add a UI. The audience is the developer who calls it, and the flows are the calls that they make.
 
 Rank the feature ideas by value to the audience. Build the best two to four when they are small, reversible, and inside the user's goal. Label each one as built. Offer up to three of the rest as next steps, labeled not built. Ask before you build an idea that changes the goal.
 

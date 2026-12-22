@@ -12,7 +12,7 @@ Apply this when plan mode is active. Do not change the project until the user ac
 1. Read before asking. Open the files the change touches. For a wide change, run parallel read-only explorers on different parts of the codebase.
 2. Use the ask list in `grok-intent`. Ask before you write the plan, not after.
 3. Write the current state with file paths, then the target state.
-4. For a new screen, plan two or three directions and name the one you would choose, as `grok-design` says. For code, plan the smallest diff.
+4. For new or redesigned visual work, plan two or three directions and name the one you would choose, as `grok-design` says. For code, plan the smallest diff.
 5. Name the risks: what can break, what is hard to undo, and what you are unsure of.
 6. Say how each step is verified: a test, a command, or a screenshot.
 

@@ -1,5 +1,5 @@
 ---
-description: Read this before calling any UI, page, component, email, slide, chart, or generated image done. Screenshot the rendered result at wide and phone widths, describe it, check it, fix it, and capture again. Skip for logic-only changes.
+description: Read this before calling any UI, page, component, email, slide, chart, or generated image done. Screenshot the rendered result, at wide and phone widths when the layout changes, then describe it, check it, fix it, and capture again. Skip for logic-only changes.
 alwaysApply: false
 ---
 

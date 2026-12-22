@@ -40,7 +40,7 @@ Delete `grok-think.mdc`, `grok-eval.mdc`, and `grok-hitl.mdc` from projects that
 
 ### Context cost
 
-Always-on text went from 2,411 words in five rules to 1,791 words in three.
+Always-on text went from 2,411 words in five rules to 1,884 words in three.
 
 ### Tuned from test runs
 

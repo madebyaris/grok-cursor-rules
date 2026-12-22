@@ -2,9 +2,9 @@
 
 # Grok Cursor Rules
 
-[![Grok 4.8](https://img.shields.io/badge/Grok-4.8-111111?style=flat-square)](#model-versions)
-[![Grok 4.9](https://img.shields.io/badge/Grok-4.9-111111?style=flat-square)](#model-versions)
-[![Grok 5](https://img.shields.io/badge/Grok-5-111111?style=flat-square)](#model-versions)
+[![Built for Grok 4.8](https://img.shields.io/badge/built_for-Grok_4.8-111111?style=flat-square)](#model-versions)
+[![Built for Grok 4.9](https://img.shields.io/badge/built_for-Grok_4.9-111111?style=flat-square)](#model-versions)
+[![Built for Grok 5](https://img.shields.io/badge/built_for-Grok_5-111111?style=flat-square)](#model-versions)
 [![Tested on Grok 4.7](https://img.shields.io/badge/tested_on-Grok_4.7-1f7a4d?style=flat-square)](#test-results)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
@@ -33,13 +33,12 @@ cp -r grok-cursor-rules/.cursor your-project/
 If you used an earlier version, delete the three rules that this version replaces:
 
 ```bash
-cd your-project/.cursor/rules
-rm -f grok-think.mdc grok-eval.mdc grok-hitl.mdc
+rm -f your-project/.cursor/rules/grok-{think,eval,hitl}.mdc
 ```
 
 Then choose a Grok model in Cursor and work as usual. The rules load by themselves. To force one, type its name in chat, such as `@grok-feel`.
 
-To use the core in every project, paste the text of the three always-on rules into Customize, Rules, User Rules.
+To use the core in every project, open Customize, Rules, User Rules. Remove any older Grok rule text there. Then paste the text of the three always-on rules.
 
 ### Optional MCP servers
 
@@ -107,7 +106,7 @@ On 22 December 2026, Grok 4.8 was announced for that week but had no public mode
 
 ## Test results
 
-We ran the same prompts with the old rules and the new rules. The app was a small Next.js 16 project, and the model was Grok 4.7 at high reasoning.
+We ran these prompts with the new rules, and all but one with the old rules. The app was a small Next.js 16 project, and the model was Grok 4.7 at high reasoning.
 
 | Prompt | Old rules | New rules |
 |---|---|---|
