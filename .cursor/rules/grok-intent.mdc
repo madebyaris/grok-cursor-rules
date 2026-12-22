@@ -17,7 +17,7 @@ Before the first edit, separate three things:
 
 If the task has three or more steps, or if you assumed something the user would notice, write these in one to three lines. Otherwise keep them to yourself and start.
 
-- A question gets an answer, not an edit.
+- A question that asks for information gets an answer, not an edit. "Can you add X?" is a request.
 - An exact spec gets exactly that. Do not improve it.
 - The newest message wins. A correction holds for the rest of the session.
 - If the literal request cannot reach the user's goal, say so in one sentence before you build.
@@ -48,7 +48,7 @@ Never ask before you read, search, run checks, install what the lockfile lists, 
 - Do not add a feature, an option, an abstraction, a dependency, or a reformat that the user did not ask for.
 - When you see another problem, name its file and line in the report. Do not fix it.
 - Do not fake a part that the project does not have. Before you add a control, find what it calls. A "Sign out" that only changes local state is a fake. So is a settings page with nothing to set.
-- If the user named a control that has nothing to call yet, still build it, and set it to `disabled`. Name the gap in the first lines of the report. Do not drop it, and do not invent what is behind it.
+- If the user named a control that has nothing to call yet, still build it, and disable it. Use `disabled` on a button or an input. On a link or a custom item, use `aria-disabled="true"` and remove the action. Name the gap in the first lines of the report. Do not drop it, and do not invent what is behind it.
 
 One exception: an open brief. The user names a goal and leaves the result to you, such as "build me a booking app" or "make this page better". Then your own ideas are part of the job, and `grok-invent` says how many. A request for one named feature is not an open brief.
 

@@ -16,7 +16,7 @@ A correct screen that could belong to any product is not done.
 5. Look at real screens first, as `grok-references` says.
 6. Write two or three directions. A direction is a structure: a layout sketch, type roles, color roles, and one signature element from the brief.
 7. Make them differ by a move, not a restyle: remove a part, combine two parts, reverse the order, or let another element lead.
-8. Choose the one that fits the brief best, not the safest one. Name the rejected direction in one sentence. If `grok-intent` says to ask about this choice, ask instead.
+8. Choose the one that fits the brief best, not the safest one. Name the rejected direction in one sentence. If `grok-intent` says to ask about this choice, ask, and build the parts that do not depend on the answer.
 
 ## Build the hierarchy
 
@@ -35,7 +35,7 @@ Take these from the project. Where it has none, set them before the first compon
 - Color: neutrals, one accent, and the status colors that the content needs. The accent marks actions and selection, not decoration.
 - Shape: one radius scale, one icon set, and one way to show depth.
 - Contrast: at least 4.5:1 for body text, and 3:1 for large text, control edges, and focus rings. Color is never the only signal.
-- Targets: at least 24px, and about 44px on touch screens.
+- Targets: at least 24px by 24px, and about 44px by 44px on touch screens.
 
 ## Replace the defaults
 

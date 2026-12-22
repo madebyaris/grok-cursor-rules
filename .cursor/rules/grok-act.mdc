@@ -13,7 +13,7 @@ Finish the task in this turn. Stop early only for a reason in `grok-intent` or i
 2. Find the checks: `package.json` scripts, `Makefile`, `pyproject.toml`, CI files, and `AGENTS.md`.
 3. Confirm every existing name before you use it. Open the file for a path, prop, or function. Read the lockfile and the installed types for a package API. Your memory of a framework can be older than the installed version.
 4. If you cannot confirm a name, say so. Do not write a guess as if it were a fact.
-5. For three or more steps, keep a to-do list with one item in progress.
+5. For three or more steps, keep a to-do list with one item in progress. Mark each item done as soon as it is done.
 
 ## Choose the smallest change
 

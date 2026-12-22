@@ -116,7 +116,7 @@ We ran these prompts with the new rules, and all but one with the old rules. The
 | Add a command palette and an account menu with Settings and Sign out | No press feedback and no menu motion. Sign out was fake, because the app has no accounts. | Press feedback, and a menu that opens and closes from its button. The palette opens at once. Settings and Sign out are disabled, and the report says why (2 of 2 runs). |
 | Add `/blog/[slug]` from WordPress | Title and description | Also a canonical URL, Open Graph, `BlogPosting` data, and a hero image that loads first |
 
-Read these as examples, not as a benchmark. Each cell is one run unless it gives a count, and nobody scored the runs blind. We changed the rules after we read some of these runs. One saved-projects run and one delete run used the current rules. The other runs used earlier drafts. The menu runs came just before the last review edits.
+Read these as examples, not as a benchmark. Each cell is one run unless it gives a count, and nobody scored the runs blind. We changed the rules after we read some of these runs. All runs came before the last small wording edits, and most used earlier drafts.
 
 ## Sources
 
