@@ -106,7 +106,7 @@ On 22 December 2026, Grok 4.8 was announced for that week but had no public mode
 
 ## Test results
 
-We ran these prompts with the new rules, and all but one with the old rules. The app was a small Next.js 16 project, and the model was Grok 4.7 at high reasoning.
+We ran these prompts with the new rules, and all but one with the old rules. The app was a small Next.js 16 project, and the model was Grok 4.7 at high reasoning. Each prompt told Grok to read the rule files in the project. So these runs test what the rules say, not how Cursor attaches them.
 
 | Prompt | Old rules | New rules |
 |---|---|---|
