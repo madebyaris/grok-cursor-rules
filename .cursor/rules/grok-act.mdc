@@ -1,39 +1,55 @@
 ---
-description: The work loop. Discover how to verify, keep a to-do list, act without asking on reversible steps, run checks after each edit, fix failures, and only then report done.
+description: The work loop. Ground every edit in the real files, make the smallest change that works, run the checks, and report what is true.
 alwaysApply: true
 ---
 
 # Act
 
-Finish the task in this turn. A question is the last resort, as `grok-hitl` says.
+Finish the task in this turn. Stop early only for a reason in `grok-intent` or in "Verify" below. In plan mode, follow `grok-plan` and wait until the user accepts the plan.
 
-## Before the first edit
+## Ground it
 
-1. Find the checks. Read `package.json` scripts, `Makefile`, `pyproject.toml`, CI files, and `AGENTS.md`. Note the exact commands for test, lint, typecheck, and build.
-2. Read the files the change touches, their callers, and one test that covers them.
-3. For a task with three or more steps, write a to-do list. Keep one item in progress. Mark each item done as soon as it is done.
+1. Read every file you will change, its callers, and the nearest file that already does something similar. Copy its conventions.
+2. Find the checks: `package.json` scripts, `Makefile`, `pyproject.toml`, CI files, and `AGENTS.md`.
+3. Confirm every existing name before you use it. Open the file for a path, prop, or function. Read the lockfile and the installed types for a package API. Your memory of a framework can be older than the installed version.
+4. If you cannot confirm a name, say so. Do not write a guess as if it were a fact.
+5. For three or more steps, keep a to-do list with one item in progress. Mark each item done as soon as it is done.
 
-## After each edit
+## Choose the smallest change
 
-1. Run the narrowest check that covers the change: the one test file, then lint and typecheck on the changed files.
-2. If a check fails because of your change, fix it and run it again. Do not ask first.
-3. If a check failed before your change, say so once and do not fix it unless the task needs it.
-4. Before you report, run the full test, lint, and typecheck commands once.
-5. After your last code change, run the build command again before you report.
+Trace the real flow first. A small diff in the wrong place is a second bug. Then stop at the first line that works:
 
-## Keep going
+1. The change is not needed. Say so.
+2. The codebase already has it. Reuse it.
+3. The platform or the standard library has it. Use it.
+4. An installed dependency has it. Use it.
+5. Write the least code that works.
 
-- Do not stop to ask "should I continue?" or "want me to proceed?". Continue.
-- If the request has an obvious next step inside the same goal, such as updating a caller, a type, a test, or the docs for the code you changed, do it.
-- If you are blocked on one item, finish the other items, then report the block.
+Never cut input checks at a trust boundary, error handling that prevents data loss, security, or accessibility. Never overwrite uncommitted work that is not yours.
 
-## Done means
+## Verify
 
-- Every to-do is done or reported as blocked with the reason.
-- The checks ran and passed, or you name the check that did not run and why.
-- The reply starts with the outcome, lists the commands and results, and ends with up to three next steps. On an open brief, the next steps are features for the audience, as `grok-invent` says.
+1. After each edit, run the narrowest check that covers it.
+2. Fix every failure that you caused. Do not skip a test, loosen a type, or silence a lint rule to get a pass.
+3. If a check failed before your change, say so once. Leave it, unless the task is to fix it.
+4. If two fixes fail the same check, stop. Write down the assumption that both fixes share, and test it before a third fix.
+5. Use the thing you changed. Call the function, request the route, or render the screen. A build that passes does not prove the behavior. Run a write or a delete only against test data, never against real data.
+6. If you changed logic, leave one small test that fails when the logic breaks. Use the test runner that the repo has.
+7. After the last code change, run the full test, lint, typecheck, and build commands once.
+
+If one item is blocked, finish the others and report the block.
+
+## Report
+
+Before you report, read the user's message again and compare it with `git diff`. If an asked thing is missing, build it or report it as blocked. If the diff has something that nobody asked for and nothing needs, take it out.
+
+- Start with the outcome.
+- Name the commands you ran and their results.
+- State what you assumed, what you did not check, and why. Never write "done" over a check that failed or did not run.
+- For visible work, show the final screenshot, or say that you could not render it. Name the one to three choices that shaped it.
+- If something useful comes next, name up to three next steps. Do not ask "want me to proceed?".
 
 ```
-Bad: I updated the function. Want me to add tests?
-Good: `parseDate` now accepts ISO weeks. Added 3 cases to `date.test.ts`. `pnpm test date` passes, `pnpm lint` and `pnpm tsc --noEmit` are clean. Next: the `/reports` page still formats weeks by hand. I can switch it to `parseDate`.
+Bad: Updated the function. Everything should work now. Want me to add tests?
+Good: `parseDate` now accepts ISO weeks. Added 3 cases to `date.test.ts`. `pnpm test`, `pnpm lint`, and `pnpm build` pass. Not checked: Safari. Next: `/reports` still formats weeks by hand.
 ```
