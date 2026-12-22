@@ -2,112 +2,133 @@
 
 # Grok Cursor Rules
 
-[![Grok 4.7](https://img.shields.io/badge/Grok-4.7-111111?style=flat-square)](#quick-start)
-[![Grok 4.8](https://img.shields.io/badge/Grok_4.8-planned-9ca3af?style=flat-square)](#roadmap)
-[![Cursor rules](https://img.shields.io/badge/Cursor-rules-000000?style=flat-square)](https://cursor.com/docs/rules)
-[![Status](https://img.shields.io/badge/status-untested-f59e0b?style=flat-square)](#status)
+[![Grok 4.8](https://img.shields.io/badge/Grok-4.8-111111?style=flat-square)](#model-versions)
+[![Grok 4.9](https://img.shields.io/badge/Grok-4.9-111111?style=flat-square)](#model-versions)
+[![Grok 5](https://img.shields.io/badge/Grok-5-111111?style=flat-square)](#model-versions)
+[![Tested on Grok 4.7](https://img.shields.io/badge/tested_on-Grok_4.7-1f7a4d?style=flat-square)](#test-results)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
-
-[![Always on](https://img.shields.io/badge/Always--on-5_rules-0f172a?style=for-the-badge)](#the-rules)
-[![On demand](https://img.shields.io/badge/On_demand-4_rules-1e293b?style=for-the-badge)](#the-rules)
 
 </div>
 
-Cursor rules for Grok 4.7. They keep Grok's strong coding habits and add the parts it skips by default: compare design directions before building, review the rendered result from a screenshot, add one idea of its own, and ask you only about direction.
-
-These rules are written for Grok in Cursor. A tuned version for Grok 4.8 and a version for Grok outside Cursor, such as a Grok bot, are planned.
+Cursor rules that keep Grok on the request and raise the quality of the UI it builds. They are for people who ship web products with Next.js, Tailwind, shadcn, and headless WordPress.
 
 ## Why
 
-Grok is good at grounded, small-diff coding. On design and open briefs, the same habits make the output flat:
+Grok is fast and strong at code. Compared with other frontier models, it falls behind in two places:
 
-- It keeps the first plan that passes review, so it never compares directions.
-- It scores "does this match the request?" and stops, so a correct but generic screen counts as done.
-- It completes the prompt and rarely adds an idea that the prompt did not contain.
-- It asks permission for small steps and almost never asks which direction you want.
+- **Intent.** It fills a gap in the request without telling you, adds things you did not ask for, or writes an API from memory.
+- **UI feel.** It draws the average layout, leaves controls with no feedback, or animates everything with a default easing.
 
-Each rule fixes one of these with a procedure, not with adjectives such as "make it premium".
+Each rule replaces one of these habits with a procedure and a number. None of them says "make it premium".
 
-## Quick start
+## Install
 
-To use the rules in one project, copy the folder into that project:
+Copy the rules into your project:
 
 ```bash
 git clone https://github.com/madebyaris/grok-cursor-rules.git
 cp -r grok-cursor-rules/.cursor your-project/
 ```
 
-To use them in every project, paste the always-on rules into Cursor Settings, Customize, Rules, User Rules. Cursor's docs describe User Rules as text set in Customize and do not document a `~/.cursor/rules` folder, so the per-project copy above is the reliable path.
+If you used an earlier version, delete the three rules that this version replaces:
 
-Then choose Grok 4.7 as the model in Cursor.
+```bash
+cd your-project/.cursor/rules
+rm -f grok-think.mdc grok-eval.mdc grok-hitl.mdc
+```
 
-## The rules
+Then choose a Grok model in Cursor and work as usual. The rules load by themselves. To force one, type its name in chat, such as `@grok-feel`.
 
-Five rules are always on. Four load only when the task needs them, to keep context small on plain coding turns.
+To use the core in every project, paste the text of the three always-on rules into Customize, Rules, User Rules.
 
-| Rule | Loads | What it does |
+### Optional MCP servers
+
+The rules work without these. With them, Grok uses real data.
+
+| Server | Used by | What it adds |
 |---|---|---|
-| [`grok-act`](.cursor/rules/grok-act.mdc) | Always | The work loop. Finds the repo's test, lint, and typecheck commands, keeps a to-do list, runs checks after each edit, fixes its own failures, and ends with next steps instead of a question. |
-| [`grok-think`](.cursor/rules/grok-think.mdc) | Always | Picks the coding or design track. On code, understand the flow, then reuse before you build. On design, write two or three directions and choose one. |
-| [`grok-eval`](.cursor/rules/grok-eval.mdc) | Always | Scores safety, spec, grounding, consistency, regression, and evidence. On design, also scores taste from a screenshot and fails generic results. |
-| [`grok-hitl`](.cursor/rules/grok-hitl.mdc) | Always | Decide alone, state an idea and continue, or stop. Stops for a direction fork, a change of goal, or an action that cannot be undone. |
-| [`grok-invent`](.cursor/rules/grok-invent.mdc) | Open briefs | On open briefs, adds one labeled idea that names the audience, a constraint, and a consequence. Does not build it unless you adopt it. |
-| [`grok-visual`](.cursor/rules/grok-visual.mdc) | Rendered work | Screenshots the rendered result at wide and phone widths, describes the image, checks it against rules of thumb, and fixes it in up to three rounds. |
-| [`grok-write`](.cursor/rules/grok-write.mdc) | Always | How Grok writes replies, plans, docs, and UI copy. Outcome first, short complete sentences, one word for one thing, and no AI tells. |
-| [`grok-plan`](.cursor/rules/grok-plan.mdc) | Plan mode | Reads before asking, plans risks and checks, and presents the plan with one visual per question: Mermaid, tables, wireframes, `/visualize` mockups, or a canvas. |
-| [`grok-image`](.cursor/rules/grok-image.mdc) | When images fit | Uses Grok's native image generation for looks, and code for exact text or data. Covers prompts, consistency, real people, and checks. |
+| [Uizze](https://uizze.com) | `grok-references` | Real product screens, flows, fonts, and icons |
+| [RankMySEO](https://rankmyseo.com) | `grok-seo` | Audit results for your live site |
 
-`grok-think` points to `grok-plan`, `grok-image`, `grok-visual`, and `grok-invent`, so Grok still reads them when they are not loaded.
+## How it is built
 
-## How a task flows
+Three short rules are always on. The others load when the work needs them, so a backend fix does not carry design advice.
 
 ```mermaid
 flowchart TD
-  request[Request] --> track{Track}
-  track -->|bug or patterned code| ladder["Not needed? Reuse? Standard library? Dependency? Smallest change"]
-  track -->|design or open brief| directions[Two or three directions]
-  directions --> kind{Differ in kind?}
-  kind -->|yes| ask[Ask the user one question]
-  kind -->|no| choose[Choose one, name the rejected one]
-  ask --> choose
-  choose --> build[Build the chosen direction]
-  build --> shot[Screenshot and visual review]
-  shot --> taste[Spec and taste eval]
-  ladder --> verify[Verify the real behavior]
-  taste --> idea{Open brief?}
-  idea -->|yes| note[State one unbuilt idea]
-  idea -->|no| report[Report with the final screenshot]
-  note --> report
-  verify --> report
+  request[Your request] --> intent["grok-intent: lock the request, ask or decide"]
+  intent --> kind{Kind of work}
+  kind -->|code| act["grok-act: ground, change, verify"]
+  kind -->|new screen| design["grok-design and grok-references"]
+  kind -->|control or motion| feel[grok-feel]
+  kind -->|public page| seo[grok-seo]
+  kind -->|open brief| invent[grok-invent]
+  invent --> design
+  design --> feel
+  feel --> act
+  seo --> act
+  act --> visual["grok-visual, if it renders"]
+  visual --> report["Report: result, commands, assumptions"]
 ```
 
-## Status
+### Core, always on
 
-The rules are not tested on real tasks yet. To test them, give Grok one prompt of each kind and compare the result with the expected behavior:
-
-| Prompt | Expected behavior |
+| Rule | Why it exists |
 |---|---|
-| Fix a broken button style | Coding track. A small fix, no new design directions. |
-| Build a landing page from an open brief | Two or three directions, one chosen with a reason, a screenshot review, and one labeled idea. |
-| Change a label to exact text | Built as asked, with nothing to choose. |
-| Plan a feature in plan mode | `grok-plan` loads. Outcome first, a diagram, a file table, and checkable steps. |
-| Fix a failing test and say nothing else | `grok-act` runs the test, fixes it, runs lint and typecheck, and reports the commands without asking to continue. |
-| Add a hero illustration | `grok-image` loads. A generated image, checked before it is shown. |
+| [`grok-intent`](.cursor/rules/grok-intent.mdc) | Grok hides its assumptions and widens the task. This rule separates asked, assumed, and out. It lists the choices that need a question and routes to the other rules. |
+| [`grok-act`](.cursor/rules/grok-act.mdc) | Grok trusts its memory and reports too early. This rule makes it read the files and the installed version, make the smallest change, run the checks, and report what is true. |
+| [`grok-write`](.cursor/rules/grok-write.mdc) | Replies get long and full of filler. This rule puts the outcome first, in short sentences. |
 
-## Roadmap
+### The three skill sets
 
-- Test the five prompts above and tune the rules from the results.
-- Tune the rules for Grok 4.8, and run the same five prompts on it.
-- Port the rules to Grok outside Cursor, such as a Grok bot.
+| Rule | Loads on | Why it exists |
+|---|---|---|
+| [`grok-feel`](.cursor/rules/grok-feel.mdc) | Component and style files | **Emil Kowalski's design engineering.** When to animate and when not to, strong easing curves, short durations, press feedback, popover origin, and reduced motion. |
+| [`grok-references`](.cursor/rules/grok-references.mdc) | Component files | **Uizze design references.** Grok looks at real screens before it draws one. A fallback covers sessions without Uizze. |
+| [`grok-seo`](.cursor/rules/grok-seo.mdc) | Pages, layouts, sitemap, robots, WordPress themes | **RankMySEO standards.** Metadata, canonicals, status codes, honest structured data, Core Web Vitals, and pages that answer first. |
+
+### On demand
+
+| Rule | Loads for | Why it exists |
+|---|---|---|
+| [`grok-design`](.cursor/rules/grok-design.mdc) | A new or redesigned screen | Grok keeps its first layout. This rule compares directions, builds a hierarchy, and replaces the common defaults. |
+| [`grok-visual`](.cursor/rules/grok-visual.mdc) | Any rendered result | Grok judges a screen from its code. This rule makes it look at screenshots, wide and phone. |
+| [`grok-invent`](.cursor/rules/grok-invent.mdc) | An open brief | Grok finishes the prompt and stops. When you leave the result open, this rule makes it find and build its own ideas. |
+| [`grok-plan`](.cursor/rules/grok-plan.mdc) | Plan mode | Plans hide the outcome. This rule puts it first and makes each step checkable. |
+| [`grok-image`](.cursor/rules/grok-image.mdc) | Images | It says when to generate an image and when to build it in code. |
+
+In the Agents Window, `globs` attach a rule when a matching file is in context. In the Terminal UI, those rules load as a pointer to the file. `grok-intent` also names each file, so Grok can find the right rule before a new file exists.
+
+## Model versions
+
+One rule set covers Grok 4.8, 4.9, and 5. The rules name no model and use no model-specific setting, so you do not change them when you switch.
+
+On 22 December 2026, Grok 4.8 was announced for that week but had no public model ID. Grok 4.9 and Grok 5 were not released. The tests below therefore use Grok 4.7. When a new version arrives, run the same prompts and shorten any rule that it no longer needs.
+
+## Test results
+
+We ran the same prompts with the old rules and the new rules. The app was a small Next.js 16 project, and the model was Grok 4.7 at high reasoning.
+
+| Prompt | Old rules | New rules |
+|---|---|---|
+| "The yearly price is wrong. Fix it." | One-line fix and a test | The same fix and test, with no extra changes |
+| "Projects should be saved, so customers and their team still see them." | Built one list that every customer shares. The report did not say so. | Asked who should see the projects, and changed no code (3 of 3 runs) |
+| "Let me delete a project from the list." | Not run | Built it with no question, and stated the assumption |
+| Add a command palette and an account menu with Settings and Sign out | No press feedback and no menu motion. Sign out was fake, because the app has no accounts. | Press feedback, and a menu that opens and closes from its button. The palette opens at once. Settings and Sign out are disabled, and the report says why (2 of 2 runs). |
+| Add `/blog/[slug]` from WordPress | Title and description | Also a canonical URL, Open Graph, `BlogPosting` data, and a hero image that loads first |
+
+Read these as examples, not as a benchmark. Each cell is one run unless it gives a count, and nobody scored the runs blind. We changed the rules after we read some of these runs. The menu row used the final rules. So did one of the three saved-projects runs. The other runs used earlier drafts.
 
 ## Sources
 
-- [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/) for the sentence and word rules.
-- [pstack](https://github.com/cursor/plugins/tree/main/pstack) principles: prove it works, never block on the human, attack the premise, technical writing, and unslop.
-- [Ponytail](https://github.com/DietrichGebert/ponytail) for the reuse-before-you-build ladder.
-- [Anthropic frontend-design skill](https://github.com/anthropics/skills/blob/HEAD/skills/frontend-design/SKILL.md) and [OpenAI frontend prompt guide](https://developers.openai.com/api/docs/guides/frontend-prompt.md) for design directions and product mode.
-- [Refactoring UI](https://refactoringui.com/) and [Dieter Rams's principles](https://ifdesign.com/en/if-magazine/dieter-rams-10-principles-for-good-design) for hierarchy, spacing, and removal.
+- [Emil Kowalski's skills](https://github.com/emilkowalski/skills) (MIT) for `grok-feel`. The curves, the frequency table, and the craft details come from `emil-design-eng`. This repo uses shorter dialog and drawer times.
+- [Uizze](https://uizze.com) for the reference workflow in `grok-references`.
+- Google's [guide to generative AI features](https://developers.google.com/search/docs/appearance/ai-features) and [structured data policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies), and the [Next.js docs](https://nextjs.org/docs), for `grok-seo`.
+- [Cursor's rules docs](https://cursor.com/docs/rules) for the file format.
+- [Ponytail](https://github.com/DietrichGebert/ponytail) for the reuse-before-you-build list, and [pstack](https://github.com/cursor/plugins/tree/main/pstack) for proof of work.
+- [Anthropic's frontend-design skill](https://github.com/anthropics/skills/blob/HEAD/skills/frontend-design/SKILL.md), [OpenAI's frontend prompt guide](https://developers.openai.com/api/docs/guides/frontend-prompt.md), [Refactoring UI](https://refactoringui.com/), and [Dieter Rams's principles](https://ifdesign.com/en/if-magazine/dieter-rams-10-principles-for-good-design) for `grok-design`.
 - [WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) for contrast and target sizes.
+- [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/) for `grok-write`.
 
 ## License
 
