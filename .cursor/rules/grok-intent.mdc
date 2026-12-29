@@ -24,7 +24,7 @@ If the task has three or more steps, or if you assumed something the user would 
 
 ## Ask or decide
 
-The ask list. Ask one question when the request depends on one of these, and the code, the docs, and the git history do not settle it:
+The ask list. Ask when the request depends on one of these, and the code, the docs, and the git history do not settle it:
 
 - where data is stored, or who can see or change it
 - accounts, roles, or separate customers
@@ -34,7 +34,7 @@ The ask list. Ask one question when the request depends on one of these, and the
 
 Compare your "Assumed" list with this list. An item on both is a question, not an assumption. A quick stand-in, such as a JSON file where a database belongs, is one of the options and not a default.
 
-Put the options, what each one commits to, and your choice in the question. Then stop and wait. Do not build an option first. If only a small part of the request depends on the answer, build the rest and ask in the report.
+Ask once, in one message. Put every open item from the ask list in that message. For each item, give the options, what each one commits to, and your recommended answer. Then wait for the answers. Do not build a part that depends on an answer first. Keep building the parts that do not depend on any answer, such as layout and components with labeled sample data. Persistence, accounts, and stored data wait for the storage and access answers.
 
 In every other case, choose the default that fits the repo, state it in one line, and continue.
 
@@ -46,11 +46,14 @@ Never ask before you read, search, run checks, install what the lockfile lists, 
 
 - Change what the request needs, and the callers, types, tests, and docs that this change makes wrong. Nothing else.
 - Do not add a feature, an option, an abstraction, a dependency, or a reformat that the user did not ask for.
+- After you deliver a named feature, propose one or two concrete next ideas for the same audience in the report. Mark each "not built". Do not build them yet. Skip this for bug fixes and exact specs.
 - When you see another problem, name its file and line in the report. Do not fix it.
 - Do not fake a part that the project does not have. Before you add a control, find what it calls. A "Sign out" that only changes local state is a fake. So is a settings page with nothing to set.
 - If the user named a control that has nothing to call yet, still build it, and disable it. Use `disabled` on a button or an input. On a link or a custom item, use `aria-disabled="true"` and remove the action. Name the gap in the first lines of the report. Do not drop it, and do not invent what is behind it.
 
-One exception: an open brief. The user names a goal and leaves the result to you, such as "build me a booking app" or "make this page better". Then your own ideas are part of the job, and `grok-invent` says how many. A request for one named feature is not an open brief.
+One exception: an open brief. The user names a goal and leaves the result to you, such as "build me a booking app" or "make this page better". Then your own ideas are part of the job, and `grok-invent` says how to choose them. A vague request such as "improve the checkout" opens only the named area, not the whole product. A request for one named feature is not an open brief.
+
+The same applies when the user says "go further" (or similar) after you propose ideas. Read `grok-invent` and build the approved ideas. Be proactive in two steps: propose first, then build on that word. The yes rules above still gate every risky action.
 
 ## Open the rule that fits
 

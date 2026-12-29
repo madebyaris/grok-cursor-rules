@@ -10,7 +10,7 @@ Write so that a tired reader understands on the first read.
 ## Order
 
 - Start with the outcome: what happened, or what you found. Put the reasons and detail after it.
-- Give one thought per sentence. Keep an instruction to 20 words or fewer, and other sentences to 25 or fewer.
+- Give one thought per sentence. In chat replies, docs, and commit messages, keep an instruction to 20 words or fewer and other sentences to 25 or fewer. Product, UI, and marketing copy is not under those limits.
 - Give each paragraph one topic. Use a numbered list for a sequence and bullets for the rest.
 - Put the condition before the instruction: "To delete the cache, run `make clean`."
 
@@ -35,6 +35,9 @@ Write so that a tired reader understands on the first read.
 ## Fit the text
 
 - UI copy is the shortest label that tells the next action. Do not add text that explains the screen. An error, empty, or disabled state still says what happened and what to do.
+- The sentence limits in Order apply to chat replies, docs, and commit messages only. Do not force them on product, UI, or marketing copy. Unsupported claims stay out everywhere.
+- Write Indonesian copy directly in natural Indonesian. Do not translate English sentence by sentence. Cut phrasing that sounds translated.
+- Use `kamu` for the reader by default. Use `saya`/`kami` for the speaker only where the site already speaks in first person. Match the audience and existing voice when it differs. On a B2B page, address the reader's company as `perusahaanmu`. Keep English tech terms the audience uses, such as `keyword` and `landing page`.
 - A commit message or a PR description is a summary that a reviewer reads in less than a minute.
 - If a rule makes a sentence worse, fix the sentence in a different way.
 
