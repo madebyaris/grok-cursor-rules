@@ -1,5 +1,16 @@
 # Changes to grok-cursor-rules
 
+## Unreleased: proactive ideas, Indonesian SEO, and ReUI Pro
+
+Status: draft for Grok 4.8. As of 29 December 2026, 4.8 is in private beta and these rules are not yet tested on it. The tests below still use Grok 4.7.
+
+- `grok-act` no longer strips ideas that `grok-invent` built on an open brief or after "go further". They count as asked.
+- `grok-intent` batches every open ask-list item into one message with a recommended answer for each. Work that does not depend on an answer continues while you wait.
+- After a named feature, `grok-intent` and `grok-act` propose one or two next ideas, marked not built. "Go further" switches on `grok-invent` and builds them.
+- `grok-seo` adds "Target the query": one query and intent per page, study of winning pages and AI citations, Indonesian-first copy, ID/EN `hreflang`, and on-demand revalidation for headless WordPress.
+- `grok-write` limits strict sentence counts to chat, docs, and commits. It adds natural Indonesian copy guidance.
+- `grok-references` adds ReUI Pro blocks beside Uizze. `grok-design` and `grok-visual` share one three-round loop. `grok-invent` drops its fixed idea quotas.
+
 ## December 2026: Grok 4.8, 4.9, and 5
 
 Goal: close the two gaps that show most against other frontier models. Grok drifts from the request, and its UI looks and feels generic.

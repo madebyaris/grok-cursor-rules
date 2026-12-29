@@ -1,5 +1,5 @@
 ---
-description: Read this before you build or redesign a screen, a large component, or a multi-step flow. Look at real product screens first, with the Uizze MCP tools when the session has them and with a fallback when it does not. Skip it for bug fixes, copy changes, and small edits.
+description: Read this before you build or redesign a screen, a large component, or a multi-step flow. Look at real product screens first, with the Uizze MCP tools or ReUI Pro blocks when the session or project has them, and with a fallback when it does not. Skip it for bug fixes, copy changes, and small edits.
 globs: app/**/*.tsx, **/*.tsx, **/*.jsx, **/*.vue, **/*.svelte, **/*.astro
 alwaysApply: false
 ---
@@ -27,9 +27,13 @@ Use this path when the session has `find_ui_references`, `find_ui_materials`, an
 - Never invent a reference ID, or say that a screen shows something it does not show.
 - In the report, name each app you used, link it, and say what you took from it.
 
+## With ReUI Pro
+
+When the project has ReUI Pro access, check its blocks for the structure you need. Use a matching block as the starting point. Adapt it to the project tokens, components, and content. Name any new dependency before you add it. Do not add a design source that the project does not have.
+
 ## Without Uizze
 
-Say once that Uizze is not connected. Then use the first source that you can open:
+Say once that Uizze is not connected. If ReUI Pro gave no block that fits, use the first source that you can open:
 
 1. A screenshot or link from the user.
 2. The closest screen in this project.

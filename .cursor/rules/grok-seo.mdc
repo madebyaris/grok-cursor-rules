@@ -20,6 +20,15 @@ In a Next.js project, read the `next` version in `package.json` first. The API n
 - Use a real link for navigation: `<Link href>` or `<a href>`. A button with `router.push` is not a link.
 - Write link text that names the target. "Pricing for teams" is a name. "Click here" is not.
 
+## Target the query
+
+- Give each page one main query and one search intent. Before you create a page, check for a page that targets the same query. Merge, redirect, or rewrite it instead of competing with yourself.
+- Study the pages that already win the query. Open the top results. Note their intent, structure, and depth. Check which pages AI answers cite for the query and which passage they extract. Match the intent. Then add original data, examples, and images. Do not copy their text.
+- Never invent search volume. Use data from the owner or a connected tool, such as RankMySEO, when one is connected.
+- For an Indonesian audience, write Indonesian first. Use natural Indonesian. Do not translate English sentence by sentence. Keep the English tech and SEO terms the audience uses, such as `keyword`, `backlink`, and `landing page`.
+- Set `lang="id"` and `og:locale` to `id_ID` on Indonesian pages. For an ID/EN pair, add reciprocal `hreflang` alternates with absolute URLs. Each version lists itself and the other version.
+- For headless WordPress, revalidate the page when a post changes. The steps are under "With headless WordPress" below.
+
 ## Set the metadata
 
 - Give each page its own title and description. Export `metadata` or `generateMetadata` from a server file.
@@ -42,6 +51,7 @@ In a Next.js project, read the `next` version in `package.json` first. The API n
 - `title.rendered` contains HTML entities. Decode them before they go into metadata or JSON-LD.
 - `date_gmt` has no time zone. Add `Z` before you parse it.
 - `content.rendered` is HTML from outside the app. Sanitize it unless the project trusts every author, and say which one you chose.
+- Revalidate on publish or update. Trigger Next.js on-demand revalidation (`revalidatePath` or `revalidateTag`, in the name your installed version uses) from a protected WordPress webhook or server endpoint. An edited post must not stay stale in cache.
 
 ## Add structured data
 

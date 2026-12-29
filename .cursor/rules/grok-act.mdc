@@ -25,6 +25,8 @@ Trace the real flow first. A small diff in the wrong place is a second bug. Then
 4. An installed dependency has it. Use it.
 5. Write the least code that works.
 
+This ladder chooses how to build an asked thing. It does not shrink the request. On an open brief, ideas built under `grok-invent` count as asked. So do ideas you build after the user says "go further". Keep each idea small and inside the goal. Label it built in the report.
+
 Never cut input checks at a trust boundary, error handling that prevents data loss, security, or accessibility. Never overwrite uncommitted work that is not yours.
 
 ## Verify
@@ -41,13 +43,14 @@ If one item is blocked, finish the others and report the block.
 
 ## Report
 
-Before you report, read the user's message again and compare it with `git diff`. If an asked thing is missing, build it or report it as blocked. If the diff has something that nobody asked for and nothing needs, take it out.
+Before you report, read the user's message again and compare it with `git diff`. If an asked thing is missing, build it or report it as blocked. If the diff has something nobody asked for and nothing needs, take it out. Do not take out ideas `grok-invent` built on an open brief or after "go further". They count as asked.
 
 - Start with the outcome.
 - Name the commands you ran and their results.
 - State what you assumed, what you did not check, and why. Never write "done" over a check that failed or did not run.
 - For visible work, show the final screenshot, or say that you could not render it. Name the one to three choices that shaped it.
-- If something useful comes next, name up to three next steps. Do not ask "want me to proceed?".
+- After a named feature, propose one or two concrete next ideas for the same audience. Mark each "not built". Skip this for a bug fix and an exact spec. If the user says "go further" (or similar), read `grok-invent` and build them. On an open brief, building those ideas is the job.
+- If something useful comes next, name up to three next steps in total. Do not ask "want me to proceed?".
 
 ```
 Bad: Updated the function. Everything should work now. Want me to add tests?

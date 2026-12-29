@@ -2,9 +2,9 @@
 
 # Grok Cursor Rules
 
-[![Built for Grok 4.8](https://img.shields.io/badge/built_for-Grok_4.8-111111?style=flat-square)](#model-versions)
-[![Built for Grok 4.9](https://img.shields.io/badge/built_for-Grok_4.9-111111?style=flat-square)](#model-versions)
-[![Built for Grok 5](https://img.shields.io/badge/built_for-Grok_5-111111?style=flat-square)](#model-versions)
+[![Designed for Grok 4.8](https://img.shields.io/badge/designed_for-Grok_4.8-111111?style=flat-square)](#model-versions)
+[![Designed for Grok 4.9](https://img.shields.io/badge/designed_for-Grok_4.9-111111?style=flat-square)](#model-versions)
+[![Designed for Grok 5](https://img.shields.io/badge/designed_for-Grok_5-111111?style=flat-square)](#model-versions)
 [![Tested on Grok 4.7](https://img.shields.io/badge/tested_on-Grok_4.7-1f7a4d?style=flat-square)](#test-results)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
@@ -74,17 +74,17 @@ flowchart TD
 
 | Rule | Why it exists |
 |---|---|
-| [`grok-intent`](.cursor/rules/grok-intent.mdc) | Grok hides its assumptions and widens the task. This rule separates asked, assumed, and out. It lists the choices that need a question and routes to the other rules. |
-| [`grok-act`](.cursor/rules/grok-act.mdc) | Grok trusts its memory and reports too early. This rule makes it read the files and the installed version, make the smallest change, run the checks, and report what is true. |
-| [`grok-write`](.cursor/rules/grok-write.mdc) | Replies get long and full of filler. This rule puts the outcome first, in short sentences. |
+| [`grok-intent`](.cursor/rules/grok-intent.mdc) | Grok hides its assumptions and widens the task. This rule separates asked, assumed, and out. It lists the choices that need a question, batches them into one message with a recommended answer for each, and routes to the other rules. |
+| [`grok-act`](.cursor/rules/grok-act.mdc) | Grok trusts its memory and reports too early. This rule makes it read the files and the installed version, make the smallest change, run the checks, and report what is true. Ideas built under `grok-invent` on an open brief count as asked and stay. |
+| [`grok-write`](.cursor/rules/grok-write.mdc) | Replies get long and full of filler. This rule puts the outcome first, in short sentences. The strict sentence limits bind chat replies, docs, and commit messages only, not product or marketing copy. It also guides natural Indonesian copy. |
 
 ### The three skill sets
 
 | Rule | Loads on | Why it exists |
 |---|---|---|
 | [`grok-feel`](.cursor/rules/grok-feel.mdc) | Component and style files | **Emil Kowalski's design engineering.** When to animate and when not to, strong easing curves, short durations, press feedback, popover origin, and reduced motion. |
-| [`grok-references`](.cursor/rules/grok-references.mdc) | Component files | **Uizze design references.** Grok looks at real screens before it draws one. A fallback covers sessions without Uizze. |
-| [`grok-seo`](.cursor/rules/grok-seo.mdc) | Pages, layouts, sitemap, robots, WordPress themes | **RankMySEO standards.** Metadata, canonicals, status codes, honest structured data, Core Web Vitals, and pages that answer first. |
+| [`grok-references`](.cursor/rules/grok-references.mdc) | Component files | **Uizze references and ReUI Pro blocks.** Grok looks at real screens before it draws one. A fallback covers sessions without Uizze. |
+| [`grok-seo`](.cursor/rules/grok-seo.mdc) | Pages, layouts, sitemap, robots, WordPress themes | **RankMySEO standards.** One target query and intent per page, metadata, canonicals, status codes, honest structured data, Core Web Vitals, Indonesian `hreflang`, and revalidation for headless WordPress. |
 
 ### On demand
 
@@ -92,7 +92,7 @@ flowchart TD
 |---|---|---|
 | [`grok-design`](.cursor/rules/grok-design.mdc) | A new or redesigned screen | Grok keeps its first layout. This rule compares directions, builds a hierarchy, and replaces the common defaults. |
 | [`grok-visual`](.cursor/rules/grok-visual.mdc) | Any rendered result | Grok judges a screen from its code. This rule makes it look at screenshots, wide and phone. |
-| [`grok-invent`](.cursor/rules/grok-invent.mdc) | An open brief | Grok finishes the prompt and stops. When you leave the result open, this rule makes it find and build its own ideas. |
+| [`grok-invent`](.cursor/rules/grok-invent.mdc) | An open brief, or "go further" | Grok finishes the prompt and stops. When you leave the result open, or tell it to go further after it proposes ideas, this rule makes it find and build its own ideas. |
 | [`grok-plan`](.cursor/rules/grok-plan.mdc) | Plan mode | Plans hide the outcome. This rule puts it first and makes each step checkable. |
 | [`grok-image`](.cursor/rules/grok-image.mdc) | Images | It says when to generate an image and when to build it in code. |
 
@@ -102,7 +102,7 @@ In the Agents Window, `globs` attach a rule when a matching file is in context. 
 
 One rule set covers Grok 4.8, 4.9, and 5. The rules name no model and use no model-specific setting, so you do not change them when you switch.
 
-On 22 December 2026, Grok 4.8 was announced for that week but had no public model ID. Grok 4.9 and Grok 5 were not released. The tests below therefore use Grok 4.7. When a new version arrives, run the same prompts and shorten any rule that it no longer needs.
+As of 29 December 2026, Grok 4.8 is in private beta. It has no public model ID and is not in the Cursor model list here. These rules are designed for 4.8 and later, but they are not yet tested on 4.8. Grok 4.9 and Grok 5 are not released. The tests below therefore use Grok 4.7. When 4.8 reaches Cursor, run the same prompts without telling the model to read the rules, then shorten any rule that it no longer needs.
 
 ## Test results
 
@@ -122,6 +122,7 @@ Read these as examples, not as a benchmark. Each cell is one run unless it gives
 
 - [Emil Kowalski's skills](https://github.com/emilkowalski/skills) (MIT) for `grok-feel`. The curves, the frequency table, and the craft details come from `emil-design-eng`. This repo uses shorter dialog and drawer times.
 - [Uizze](https://uizze.com) for the reference workflow in `grok-references`.
+- ReUI Pro blocks, where a project has access, as a second design source in `grok-references`.
 - Google's [guide to generative AI features](https://developers.google.com/search/docs/appearance/ai-features) and [structured data policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies), and the [Next.js docs](https://nextjs.org/docs), for `grok-seo`.
 - [Cursor's rules docs](https://cursor.com/docs/rules) for the file format.
 - [Ponytail](https://github.com/DietrichGebert/ponytail) for the reuse-before-you-build list, and [pstack](https://github.com/cursor/plugins/tree/main/pstack) for proof of work.

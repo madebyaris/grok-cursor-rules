@@ -57,7 +57,7 @@ Use a default only when the content has that shape or the project already uses i
 
 ## Score it before done
 
-Judge the screenshots from `grok-visual`, not the code. Fix the first "no", then start again. Stop after three rounds and report what is left.
+Judge the screenshots from `grok-visual`, not the code. This scoring is one step in the shared loop in `grok-visual`. Three rounds total across both rules, not three per rule. Fix the first "no", capture again, and stop early when both pass. Report what is left.
 
 1. Does the eye land first on the thing that the audience came to do?
 2. Can you name the one to three choices that control the result, and what you removed?

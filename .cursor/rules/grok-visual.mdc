@@ -31,7 +31,7 @@ A screenshot does not show motion. If something moves, also run the checks in `g
 
 ## Loop
 
-Name each issue by where it is in the image and the fix. Fix, capture again, and compare. Stop after three rounds and report what is left.
+Name each issue by where it is in the image and the fix. Fix, capture again, and compare. This is the one shared visual loop. Rounds spent on the taste questions in `grok-design` count toward the same limit. Three rounds total, not three per rule. Stop early when the breakage checks here and the taste questions there both pass. Report what is left.
 
 ```
 Bad: Looks good. (Judged from reading the code.)
